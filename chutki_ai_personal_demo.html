@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17102f">
+<title>Chutki AI – Personal Assistant Demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#17102f,#30205a);color:#fff;font-family:system-ui,"Noto Sans Devanagari",sans-serif}
+.app{max-width:520px;margin:auto;min-height:100vh;padding:16px;display:flex;flex-direction:column;gap:12px}
+header{display:flex;align-items:center;justify-content:space-between}h1{margin:0;color:#ff91e3;font-size:29px}.muted{color:#d4c6e8;font-size:12px}.pill{border:1px solid #806aa6;border-radius:30px;padding:7px 11px;font-size:12px}
+.stage{height:390px;position:relative;overflow:hidden;border:1px solid #765d9f;border-radius:25px;background:radial-gradient(circle at 50% 25%,#8c6ab9,#30224f 58%,#17102f);display:flex;align-items:center;justify-content:center}
+.glow{position:absolute;width:230px;height:230px;border-radius:50%;background:#f58cdd;filter:blur(70px);opacity:.25}
+.avatar{position:relative;width:245px;height:320px;transition:filter .25s}
+.hair{position:absolute;top:10px;left:36px;width:174px;height:205px;background:#24162f;border-radius:48% 48% 40% 40%;z-index:1}
+.face{position:absolute;top:45px;left:55px;width:136px;height:157px;background:linear-gradient(120deg,#ffddc8,#eab19a);border-radius:48% 48% 45% 45%;z-index:2}
+.fringe{position:absolute;top:31px;left:54px;width:140px;height:67px;background:#24162f;border-radius:70% 60% 25% 20%;z-index:3;transform:rotate(-4deg)}
+.eye{position:absolute;top:69px;width:11px;height:16px;background:#302039;border-radius:50%;z-index:4;animation:blink 5s infinite}
+.eye.l{left:88px}.eye.r{right:88px}@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.08)}}
+.nose{position:absolute;top:101px;left:119px;width:8px;height:13px;border-right:2px solid #ce8e7c;z-index:4}
+.mouth{position:absolute;top:130px;left:108px;width:30px;height:9px;border-bottom:3px solid #a83f61;border-radius:0 0 50% 50%;z-index:4}
+.body{position:absolute;bottom:0;left:18px;width:210px;height:125px;background:linear-gradient(110deg,#ff91d8,#d94fae);border-radius:90px 90px 18px 18px}
+.arm{position:absolute;top:214px;width:24px;height:95px;background:#f2bda8;border-radius:20px;z-index:4;transform-origin:top}
+.arm.l{left:23px;transform:rotate(22deg)}.arm.r{right:14px;transform:rotate(-25deg)}
+.stage.talking .mouth{animation:talk .22s infinite alternate}.stage.talking .arm.r{animation:wave .55s infinite alternate}
+@keyframes talk{to{height:21px;width:24px;left:111px;border-radius:50%;background:#8d3458}}@keyframes wave{to{transform:rotate(-65deg)}}
+.stage.thinking .avatar{filter:hue-rotate(35deg)}.stage.happy .avatar{filter:brightness(1.08) saturate(1.2)}
+.bubble{position:absolute;bottom:12px;left:12px;right:12px;background:#fff0fb;color:#291a3c;padding:11px 14px;border-radius:16px;font-size:14px}
+.panel{background:#281b45;border:1px solid #634c88;border-radius:17px;padding:12px}
+label{display:block;font-size:13px;color:#eadcfb;margin-bottom:6px}select,input{width:100%;background:#1b1231;color:white;border:1px solid #806aa6;border-radius:11px;padding:11px;font:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.buttons{display:flex;gap:9px}.buttons button{flex:1;border:0;border-radius:13px;padding:13px 8px;background:#f47bd4;color:#251333;font-weight:700;font-size:14px}.buttons .alt{background:#514071;color:#fff;border:1px solid #9278b5}
+.status{text-align:center;color:#dfd1f2;font-size:12px;min-height:18px}.small{font-size:11px;color:#c7b9dc;line-height:1.5;text-align:center}
+</style></head>
+<body><main class="app">
+<header><div><h1>चुटकी AI 💗</h1><div class="muted">तुम्हारा अपना personal AI demo</div></div><div class="pill">FREE DEMO</div></header>
+<section class="stage" id="stage"><div class="glow"></div><div class="avatar" id="avatar">
+<div class="hair"></div><div class="body"></div><div class="face"></div><div class="fringe"></div><div class="eye l"></div><div class="eye r"></div><div class="nose"></div><div class="mouth"></div><div class="arm l"></div><div class="arm r"></div></div>
+<div class="bubble" id="bubble">नमस्ते! मैं चुटकी हूँ। अपना पसंदीदा character और आवाज़ चुनो। 😊</div></section>
+<div class="grid">
+<div class="panel"><label for="character">अपना character चुनो</label><select id="character"><option value="chutki">चुटकी – प्यारी लड़की</option><option value="smart">स्मार्ट असिस्टेंट</option><option value="anime">एनिमे स्टाइल</option><option value="robot">रोबोट साथी</option></select></div>
+<div class="panel"><label for="voice">अपनी आवाज़ चुनो</label><select id="voice"><option value="">फोन की डिफ़ॉल्ट हिंदी आवाज़</option></select></div>
+</div>
+<div class="panel"><label for="text">चुटकी से बात करो</label><input id="text" placeholder="जैसे: नमस्ते चुटकी..." /></div>
+<div class="buttons"><button id="mic">🎙️ बोलकर पूछो</button><button id="send" class="alt">भेजो</button><button id="repeat" class="alt">🔊 सुनो</button></div>
+<div class="status" id="status">माइक दबाकर बोलो या ऊपर लिखकर भेजो।</div>
+<div class="small">डेमो नोट: आवाज़ें तुम्हारे फोन/ब्राउज़र में उपलब्ध होंगी। यह अभी असली ऑनलाइन AI दिमाग से जुड़ा नहीं है; जवाब सीमित डेमो जवाब हैं। इंटरनेट-आधारित AI, अकाउंट, सुरक्षित API और असली APK अगले विकास चरण में जोड़ने होंगे।</div>
+</main>
+<script>
+const $=id=>document.getElementById(id), stage=$('stage');let last="नमस्ते! मैं चुटकी हूँ। बताओ, आज क्या मदद चाहिए?",voices=[];
+function loadVoices(){voices=speechSynthesis.getVoices();const sel=$('voice');sel.innerHTML='<option value="">फोन की डिफ़ॉल्ट आवाज़</option>';voices.forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o)});const hi=voices.findIndex(v=>v.lang.toLowerCase().startsWith('hi'));if(hi>=0)sel.value=hi}
+if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function speak(){if(!('speechSynthesis'in window)){$('status').textContent='इस ब्राउज़र में आवाज़ उपलब्ध नहीं है।';return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(last);u.lang='hi-IN';u.rate=.94;const idx=$('voice').value;if(idx!=='')u.voice=voices[Number(idx)];stage.classList.add('talking');u.onend=()=>stage.classList.remove('talking');u.onerror=()=>stage.classList.remove('talking');speechSynthesis.speak(u)}
+function respond(t){let s=t.toLowerCase();if(/नमस्ते|हेलो|हाय|hello/.test(s))last='नमस्ते! 😊 तुमसे बात करके अच्छा लगा। आज क्या जानना है?';else if(/नाम|कौन हो/.test(s))last='मेरा नाम चुटकी AI है। तुम मेरा character और आवाज़ बदल सकते हो।';else if(/धन्यवाद|थैंक/.test(s))last='तुम्हारा स्वागत है! 😊';else last='तुमने पूछा: '+t+'। यह अभी डेमो है। असली AI दिमाग जोड़ने पर मैं इंटरनेट से जानकारी खोजकर बेहतर जवाब दे पाऊँगी।';$('bubble').textContent=last;stage.classList.add('happy');setTimeout(()=>stage.classList.remove('happy'),900);speak()}
+$('send').onclick=()=>{let t=$('text').value.trim();if(t)respond(t)};$('text').addEventListener('keydown',e=>{if(e.key==='Enter')$('send').click()});$('repeat').onclick=speak;
+$('character').onchange=e=>{const v=e.target.value,avatar=$('avatar');avatar.style.filter='';if(v==='smart'){avatar.style.filter='hue-rotate(25deg) saturate(.8)'}else if(v==='anime'){avatar.style.filter='saturate(1.5) contrast(1.08)'}else if(v==='robot'){avatar.style.filter='grayscale(.55) hue-rotate(170deg)'}$('bubble').textContent='नया character चुन लिया! अब आवाज़ भी चुन सकते हो।';last='नया character चुन लिया! अब आवाज़ भी चुन सकते हो।'};
+$('mic').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('status').textContent='इस ब्राउज़र में speech recognition नहीं है। Chrome में कोशिश करो या लिखकर भेजो।';return}const r=new SR();r.lang='hi-IN';r.onstart=()=>{$('status').textContent='चुटकी सुन रही है… बोलो।';stage.classList.add('thinking')};r.onend=()=>stage.classList.remove('thinking');r.onerror=()=>{$('status').textContent='आवाज़ समझ नहीं आई। फिर कोशिश करो।';stage.classList.remove('thinking')};r.onresult=e=>{const t=e.results[0][0].transcript;$('text').value=t;$('status').textContent='तुमने कहा: '+t;respond(t)};r.start()};
+</script></body></html>
